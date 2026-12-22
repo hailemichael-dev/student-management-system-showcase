@@ -1,0 +1,15 @@
+ALL RIGHTS RESERVED
+
+Copyright (c) 2026 [Developer Name]
+
+This repository is a public portfolio showcase containing documentation,
+architecture diagrams, application screenshots, and small sanitized code
+examples for evaluation and demonstration purposes only.
+
+No license or permission is granted to copy, modify, merge, publish,
+distribute, sublicense, sell, or create derivative works from this material
+or the underlying proprietary Student Management System software, in whole
+or in part, without prior written permission from the copyright holder.
+
+The complete production source code of the Student Management System is
+private and proprietary and is not included in this repository.
