@@ -162,47 +162,237 @@ See detailed architecture documentation:
 
 ---
 
-## Simplified Showcase Structure
-
-```text
-student-management-system-showcase/
-├── README.md
-├── LICENSE.txt
-├── .gitignore
-├── screenshots/
-│   ├── auth/         # Split-screen login portal
-│   ├── admin/        # Administrator dashboard
-│   ├── registrar/    # Registrar analytics & records dashboard
-│   ├── teacher/      # Teacher classes, marks & exams dashboard
-│   ├── finance/      # Accountant 13-month finance dashboard
-│   └── student/      # Public assessment & online exam portals
-├── docs/
-│   ├── architecture/
-│   │   ├── system-architecture.md
-│   │   ├── database-erd.md
-│   │   └── authentication-flow.md
-│   ├── api/
-│   │   └── api-overview.md
-│   └── demo/
-│       └── demo-video.md
-└── examples/
-    ├── validation.example.js
-    ├── api-design.example.js
-    ├── calendar.example.js
-    └── permissions.example.js
+sms/
+├── client/                     # Frontend Application (React 19 + Vite)
+│   ├── public/                 # Static assets, web app manifest, icons
+│   ├── src/
+│   │   ├── assets/             # Images, logos, SVG badges
+│   │   ├── components/         # Reusable UI component library
+│   │   │   ├── layout/         # Navigation bars, sidebars, headers per role
+│   │   │   ├── registrar/      # Registrar-specific modals and forms
+│   │   │   └── ui/             # Buttons, inputs, modals, cards, badges
+│   │   ├── lib/                # API client (Axios), date helpers, utilities
+│   │   ├── pages/              # Role-specific dashboard views and pages
+│   │   │   ├── finance/        # Ledger, billing cycles, collections, reports
+│   │   │   ├── portal/         # Public registration & payment checkout
+│   │   │   ├── registrar/      # Academic structure, students, GPA, policies
+│   │   │   └── teacher/        # Classes, grading marks, attendance, lessons
+│   │   ├── store/              # Zustand state stores (Auth, UI, Notifications)
+│   │   ├── App.jsx             # Route declarations and RBAC guards
+│   │   ├── index.css           # Tailwind CSS imports & theme definitions
+│   │   └── main.jsx            # React root mount
+│   ├── package.json            # Client dependencies and build scripts
+│   ├── vercel.json             # Vercel SPA routing & API proxy rules
+│   └── vite.config.js          # Vite config with PWA & React plugins
+│
+├── server/                     # Backend API Application (Node.js + Express 5)
+│   ├── scripts/                # Database seeding & administrative CLI utilities
+│   │   ├── academic-setup.js   # Initializes departments, degrees, and levels
+│   │   ├── seed-admin.js       # Seeds the root administrator account
+│   │   ├── generate-env.js     # Generates secure secrets and VAPID keys
+│   │   └── test-mail.js        # Validates Gmail API / SMTP connectivity
+│   ├── src/
+│   │   ├── config/             # DB connection, permissions matrix, mail setup
+│   │   ├── controllers/        # Request handling and response logic
+│   │   ├── middleware/         # Auth verification, rate limiting, error handlers
+│   │   ├── models/             # Mongoose schemas (Users, Academic, Payments)
+│   │   ├── routes/             # Express API routing by functional domain
+│   │   ├── services/           # Core business logic, CBE & Chapa processors
+│   │   ├── utils/              # Ethiopian date conversion, device & geo parsers
+│   │   ├── validators/         # Zod input schemas for server validation
+│   │   ├── __tests__/          # Vitest unit and integration test suites
+│   │   ├── app.js              # Express app configuration & middlewares
+│   │   └── server.js           # Server bootstrap and HTTP listener
+│   ├── .env.example            # Environment variables template
+│   └── package.json            # Server dependencies and test scripts
+│
+└── README.md                   # Project documentation
 ```
 
 ---
 
-## Selected Sanitized Examples
+## ⚡ Getting Started
 
-Small, standalone examples derived from architectural patterns in the application (no secrets, tokens, or proprietary production internals):
+### Prerequisites
+- **Node.js**: `v20.x` or higher
+- **MongoDB**: `v6.x` or higher (Local instance or MongoDB Atlas)
+- **Package Manager**: `npm` (v10+) or `pnpm`
 
-- [`examples/validation.example.js`](examples/validation.example.js) — Strict Zod schema validation with cross-field checks.
-- [`examples/api-design.example.js`](examples/api-design.example.js) — Consistent error envelope, async wrapper, and layered route middleware pattern.
-- [`examples/calendar.example.js`](examples/calendar.example.js) — UTC-to-Ethiopian 13-month calendar conversion (`Africa/Addis_Ababa`).
-- [`examples/permissions.example.js`](examples/permissions.example.js) — Centralized role-to-permission RBAC map.
+---
 
+### 1. Clone the Repository
+```bash
+git clone https://github.com/your-org/sms.git
+cd sms
+```
+
+---
+
+### 2. Configure Backend Server
+
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file inside `server/` (copy from `.env.example`):
+```bash
+cp .env.example .env
+```
+
+Generate cryptographically secure secrets and VAPID web-push keys:
+```bash
+npm run gen:env
+```
+
+Fill in the required configuration parameters:
+```env
+PORT=5000
+NODE_ENV=development
+CLIENT_ORIGIN=http://localhost:5173
+MONGODB_URI=mongodb://localhost:27017/sms
+
+# Security
+JWT_ACCESS_SECRET=your_generated_jwt_secret
+CODE_HMAC_SECRET=your_generated_hmac_secret
+
+# Push Notifications (from npm run gen:env)
+VAPID_PUBLIC_KEY=your_vapid_public_key
+VAPID_PRIVATE_KEY=your_vapid_private_key
+VAPID_SUBJECT=mailto:admin@example.com
+
+# Payment Gateways (Optional for local dev)
+CHAPA_PUBLIC_KEY=CHAPUBK_TEST-xxxxxxxxxxxx
+CHAPA_SECRET_KEY=CHASECK_TEST-xxxxxxxxxxxx
+CHAPA_WEBHOOK_SECRET=your_webhook_secret_hash
+```
+
+---
+
+### 3. Seed Database
+
+Run the provided seeding scripts to set up initial academic structures and an administrator:
+
+```bash
+# 1. Seed the default super administrator
+npm run seed:admin
+
+# 2. Seed default academic structures (Departments, Programs, Grading bands)
+npm run academic:setup
+```
+
+Start the backend development server:
+```bash
+npm run dev
+# Server will run on http://localhost:5000
+```
+
+---
+
+### 4. Configure & Run Client
+
+Open a new terminal window:
+
+```bash
+cd client
+npm install
+```
+
+Verify `client/.env`:
+```env
+VITE_API_URL=/api
+VITE_VAPID_PUBLIC_KEY=your_vapid_public_key
+# Optional: Cloudflare Turnstile public key
+VITE_TURNSTILE_SITE_KEY=0x4AAAAAA...
+```
+
+Start the Vite development server:
+```bash
+npm run dev
+# Client will run on http://localhost:5173
+```
+
+Visit **http://localhost:5173** and log in with your seeded administrator credentials!
+
+---
+
+## 🛡️ Role Workspaces & Default Capabilities
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│                        ROLE-BASED WORKSPACES                           │
+├─────────────┬──────────────────────────────────────────────────────────┤
+│ ADMIN       │ • System Configuration & Global Settings                 │
+│             │ • User Management & Access Provisioning                  │
+│             │ • Audit Logs, Security Policies & Session Monitor        │
+│             │ • Institution-Wide Announcements                         │
+├─────────────┼──────────────────────────────────────────────────────────┤
+│ REGISTRAR   │ • Academic Structure (Departments, Programs, Levels)     │
+│             │ • Admissions & Online Application Review                 │
+│             │ • Student Master Roster & Cohort Enrollment              │
+│             │ • Authoritative Grading Policy & GPA Calculations        │
+│             │ • Generation of Transcripts, Certificates & Student IDs  │
+├─────────────┼──────────────────────────────────────────────────────────┤
+│ FINANCE     │ • Tuition Fee Structure & Payment Cycles                 │
+│             │ • Automated Student Account Holds (Overdue Policies)     │
+│             │ • Ledger Tracking, Fee Waivers & Scholarship Grants      │
+│             │ • Bank Slip Verification & Chapa Reconciliation          │
+│             │ • Financial Reports Export (Excel/PDF)                   │
+├─────────────┼──────────────────────────────────────────────────────────┤
+│ TEACHER     │ • Assigned Classes & Course Management                   │
+│             │ • Assessment Mark Submission (Continuous Assessment)     │
+│             │ • Attendance Management                                  │
+│             │ • Course Materials & Syllabus Publishing                 │
+├─────────────┼──────────────────────────────────────────────────────────┤
+│ STUDENT     │ • Personal Academic Progress & Course History            │
+│             │ • Online Tuition Settlement via Telebirr / CBEBirr       │
+│             │ • Official Grade Reports & Transcript Downloads          │
+│             │ • Noticeboard & Class Schedules                          │
+└─────────────┴──────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 🧪 Testing
+
+The platform features an automated test suite powered by **Vitest** and **Supertest**, covering:
+- Signature validation and idempotency for payment gateways (`chapa.test.js`).
+- CBE transaction slip pattern matching and multi-format parsing (`cbeVerifier.test.js`).
+- Ethiopian date algorithm conversion verification (`dateConversion.test.js`).
+- Registrar permissions, grading policy contiguity, and student workflows (`registrar.test.js`).
+- Faculty course ownership and continuous assessment policies (`teacher.test.js`).
+
+Run the test suite:
+```bash
+cd server
+npm test
+```
+
+---
+
+## 🚢 Deployment
+
+### Production Architecture
+- **Client (Frontend):** Deploy to [Vercel](https://vercel.com) or [Cloudflare Pages](https://pages.cloudflare.com).
+  - The repository includes a pre-configured `client/vercel.json` with rewrite rules pointing `/api/*` to the backend server.
+- **Server (Backend API):** Deploy to [Render](https://render.com), [Railway](https://railway.app), or an Ubuntu VPS.
+  - Set `NODE_ENV=production`.
+  - Set `TRUST_PROXY=1` (or appropriate proxy hop count).
+  - Ensure background workers / webhooks are whitelisted.
+- **Database:** [MongoDB Atlas](https://www.mongodb.com/atlas) with automated backups and replica sets.
+
+> [!TIP]
+> When deploying on Render Free or similar platforms where standard SMTP ports (25, 465, 587) are restricted, utilize the included **Gmail OAuth2 HTTPS pipeline** (`npm run google:token`) or **Brevo API** for 100% reliable transactional email delivery.
+
+---
+
+## 🔒 Security Best Practices
+
+- **Zero-Secret Client:** Private encryption keys, webhook secrets, and image management keys reside exclusively on the server.
+- **Sanitized MongoDB Queries:** Parameterized queries with strict validation schemas prevent NoSQL injection attacks.
+- **Strict Password Policies:** Passwords hashed with high-memory **Argon2id**.
+- **Timing-Safe Verifications:** Webhook cryptographic signatures are verified using constant-time byte comparisons (`crypto.timingSafeEqual`) to prevent timing side-channel attacks.
+- **Turnstile Bot Mitigation:** Protects public login and registration endpoints against brute-force credential stuffing.
 ---
 
 ## Demo & Walkthrough
