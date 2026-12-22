@@ -1,6 +1,36 @@
-# Student Management System (SMS) — Portfolio Showcase
+# 🎓 Ethiopian College & University Management System (SMS)
 
-A full-stack College and University **Student Management System** built to manage institutional administration, registrar operations, academic planning, teaching, secure online examinations, automated grading, finance/billing, and QR-verifiable official documents in a single platform.
+<div align="center">
+
+![License](https://img.shields.io/badge/license-ISC-blue.svg?style=for-the-badge)
+![Node Version](https://img.shields.io/badge/node-%3E%3D20.0.0-339933.svg?style=for-the-badge&logo=node.js)
+![React Version](https://img.shields.io/badge/react-19.2-61DAFB.svg?style=for-the-badge&logo=react)
+![Vite](https://img.shields.io/badge/vite-8.3-646CFF.svg?style=for-the-badge&logo=vite)
+![Express](https://img.shields.io/badge/express-5.3-000000.svg?style=for-the-badge&logo=express)
+![MongoDB](https://img.shields.io/badge/mongodb-9.11-47A248.svg?style=for-the-badge&logo=mongodb)
+![Tailwind CSS](https://img.shields.io/badge/tailwindcss-4.3-38B2AC.svg?style=for-the-badge&logo=tailwind-css)
+![PWA Ready](https://img.shields.io/badge/PWA-ready-5A0FC8.svg?style=for-the-badge&logo=pwa)
+
+**A modern, production-grade Higher Education and TVET College Management System engineered for educational institutions with native Ethiopian localized workflows.**
+
+[Key Features](#-key-features) • [System Architecture](#-system-architecture) • [Ethiopian Localization](#-ethiopian-specialized-integrations) • [Getting Started](#-getting-started) • [API & Workspaces](#-role-workspaces) • [Deployment](#-deployment)
+
+</div>
+
+---
+
+## 🌟 Overview
+
+The **College & University SMS** is a full-stack enterprise institutional management platform built specifically to streamline academic operations, multi-program curricula, financial reconciliation, and student life cycle workflows.
+
+Unlike standard generic school systems, it incorporates **end-to-end Ethiopian localization**, including:
+- **Ethiopian Ge'ez Calendar engine** integrated with academic terms, attendance, and fee cycles.
+- **Direct Commercial Bank of Ethiopia (CBE) Slip Verifier** (automated dual-channel verification for branch deposits, mobile receipts, and QR tokens).
+- **Automated Chapa Payment Gateway** for instantaneous digital fees via Telebirr, CBEBirr, AwashBirr, and debit cards.
+- **Flexible Academic Structures** supporting Degree, TVET Levels (1–5), and Extension/Continuing Education models.
+- **Cryptographic Credential Verification** with dynamic QR-coded Transcripts, Certificates, and Student ID cards.
+
+---
 
 **Live Application:** [https://sms-two-kappa.vercel.app](https://sms-two-kappa.vercel.app)
 
@@ -162,6 +192,9 @@ See detailed architecture documentation:
 
 ---
 
+## 📂 Project Structure
+
+```
 sms/
 ├── client/                     # Frontend Application (React 19 + Vite)
 │   ├── public/                 # Static assets, web app manifest, icons
@@ -210,7 +243,6 @@ sms/
 ```
 
 ---
-
 ## ⚡ Getting Started
 
 ### Prerequisites
@@ -220,15 +252,9 @@ sms/
 
 ---
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/your-org/sms.git
-cd sms
-```
-
 ---
 
-### 2. Configure Backend Server
+### 1. Configure Backend Server
 
 ```bash
 cd server
@@ -269,7 +295,7 @@ CHAPA_WEBHOOK_SECRET=your_webhook_secret_hash
 
 ---
 
-### 3. Seed Database
+### 2. Seed Database
 
 Run the provided seeding scripts to set up initial academic structures and an administrator:
 
@@ -289,7 +315,7 @@ npm run dev
 
 ---
 
-### 4. Configure & Run Client
+### 3. Configure & Run Client
 
 Open a new terminal window:
 
